@@ -20,6 +20,13 @@ class Role(AuditFields):
         BUYER = "buyer", "Покупатель"
         ORGANIZER = "organizer", "Организатор"
         ADMIN = "admin", "Администратор"
+        EDITOR = "editor", "Редактор афиши"
+        CASHIER = "cashier", "Кассир"
+        USHER = "usher", "Контролёр"
+        CURATOR = "curator", "Куратор"
+        SUPPORT = "support", "Специалист поддержки"
+        ANALYST = "analyst", "Аналитик"
+        MANAGER = "manager", "Менеджер площадки"
 
     id = models.BigAutoField("Код роли", primary_key=True, db_column="role_id")
     name = models.CharField("Роль", max_length=20, unique=True, choices=Name)

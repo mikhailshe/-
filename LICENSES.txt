@@ -349,3 +349,17 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Обложки для лабораторной работы № 7, Unsplash
+https://unsplash.com/license
+
+architecture.webp   https://images.unsplash.com/photo-1487958449943-2429e8be8625
+camera.webp   https://images.unsplash.com/photo-1452587925148-ce544e77e70d
+ceramics.webp   https://images.unsplash.com/photo-1490312278390-ab64016e0aa9
+cinema.webp   https://images.unsplash.com/photo-1489599849927-2ee91cede3ba
+dance.webp   https://images.unsplash.com/photo-1508700929628-666bc8bd84ea
+lake.webp   https://images.unsplash.com/photo-1470770841072-f978cf4d019e
+piano.webp   https://images.unsplash.com/photo-1520523839897-bd0b52f945a0
+space.webp   https://images.unsplash.com/photo-1462331940025-496dfbfc7564
+strings.webp   https://images.unsplash.com/photo-1465847899084-d164df4dedc6
+vinyl.webp   https://images.unsplash.com/photo-1603048588665-791ca8aea617
