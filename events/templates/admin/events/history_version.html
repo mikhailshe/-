@@ -1,0 +1,8 @@
+{% extends "simple_history/object_history_form.html" %}
+{% block breadcrumbs %}
+  <div class="breadcrumbs">
+    <a href="{% url 'admin:index' %}">Начало</a> &rsaquo;
+    <a href="{{ changelist_url }}">{{ original_opts.verbose_name_plural|capfirst }}</a> &rsaquo;
+    <a href="{{ history_url }}">История</a> &rsaquo; Просмотр версии
+  </div>
+{% endblock %}

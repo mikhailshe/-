@@ -1,0 +1,520 @@
+[
+  {
+    "model": "accounts.role",
+    "pk": 1,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "buyer"
+    }
+  },
+  {
+    "model": "accounts.role",
+    "pk": 2,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "organizer"
+    }
+  },
+  {
+    "model": "accounts.role",
+    "pk": 3,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "admin"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 1,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "username": "demo_organizer",
+      "password": "pbkdf2_sha256$1000000$6z5dHhdGrcaMuGYuacBAkh$Keth/w5s3COHmBuA409n2MlMizBGL291USOcQgoWK1I=",
+      "last_login": null,
+      "is_superuser": false,
+      "first_name": "Анна",
+      "last_name": "Демонстрационная",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-10-20T09:00:00Z",
+      "role": 2,
+      "full_name": "Анна Демонстрационная",
+      "phone": "",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 2,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "username": "demo_buyer",
+      "password": "pbkdf2_sha256$1000000$JdsYhf2TybXGhVv7NnWg84$LKK7ijP2pC2mMKNqsfMZ2Vs57UjIey0ig7cI6ciXC/0=",
+      "last_login": null,
+      "is_superuser": false,
+      "first_name": "Иван",
+      "last_name": "Учебный",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-10-20T09:00:00Z",
+      "role": 1,
+      "full_name": "Иван Учебный",
+      "phone": "",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 3,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "username": "demo_admin",
+      "password": "pbkdf2_sha256$1000000$9tPSNoGtdxXw3wiC26J2Jr$5o0KYsOYF8U/CUWgLPPSJz6uxVl3PRv792q1KhACsOw=",
+      "last_login": null,
+      "is_superuser": true,
+      "first_name": "Администратор",
+      "last_name": "",
+      "email": "",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2026-10-20T09:00:00Z",
+      "role": 3,
+      "full_name": "Учебный администратор",
+      "phone": "",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "events.eventcategory",
+    "pk": 1,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Концерты"
+    }
+  },
+  {
+    "model": "events.eventcategory",
+    "pk": 2,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Джаз"
+    }
+  },
+  {
+    "model": "events.eventcategory",
+    "pk": 3,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Театр"
+    }
+  },
+  {
+    "model": "events.eventcategory",
+    "pk": 4,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Выставки"
+    }
+  },
+  {
+    "model": "events.venue",
+    "pk": 1,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Сцена «Горизонт»",
+      "address": "Москва, улица Примерная, 12",
+      "hall_name": "Большой зал"
+    }
+  },
+  {
+    "model": "events.venue",
+    "pk": 2,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Джаз-клуб «Такт»",
+      "address": "Москва, Учебный переулок, 5",
+      "hall_name": "Камерный зал"
+    }
+  },
+  {
+    "model": "events.venue",
+    "pk": 3,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Театр «Диалог»",
+      "address": "Москва, Театральная улица, 8",
+      "hall_name": "Основная сцена"
+    }
+  },
+  {
+    "model": "events.venue",
+    "pk": 4,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "name": "Галерея «Форма»",
+      "address": "Москва, Выставочная улица, 3",
+      "hall_name": "Зал современного искусства"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 1,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "title": "Музыка большого города",
+      "slug": "city-music",
+      "description": "Живой концерт на большой сцене: гитары, свет и любимый ритм города. В программе — авторские композиции и акустический финал. Демонстрационное мероприятие учебного проекта.",
+      "organizer": 1,
+      "category": 1,
+      "age_rating": 12,
+      "publish": "2026-10-20T09:00:00Z",
+      "status": "published"
+    }
+  },
+  {
+    "model": "events.eventimage",
+    "pk": 1,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "event": 1,
+      "storage_key": "events/img/hero-concert.webp",
+      "alt_text": "Музыканты на освещённой концертной сцене",
+      "is_cover": true,
+      "sort_order": 0,
+      "uploaded_by": 1
+    }
+  },
+  {
+    "model": "events.eventsession",
+    "pk": 1,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "event": 1,
+      "venue": 1,
+      "starts_at": "2026-11-07T16:00:00Z",
+      "ends_at": "2026-11-07T18:00:00Z"
+    }
+  },
+  {
+    "model": "events.ticket",
+    "pk": 1,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "session": 1,
+      "name": "Входной билет",
+      "price": "3200.00",
+      "limit_count": 300,
+      "status": "on_sale"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 2,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "title": "Джазовый вечер",
+      "slug": "jazz-evening",
+      "description": "Камерный вечер инструментального джаза. Саксофон, контрабас и фортепиано ведут музыкальный разговор, в котором знакомые темы встречаются с импровизацией. Демонстрационное мероприятие учебного проекта.",
+      "organizer": 1,
+      "category": 2,
+      "age_rating": 12,
+      "publish": "2026-10-20T09:00:00Z",
+      "status": "published"
+    }
+  },
+  {
+    "model": "events.eventimage",
+    "pk": 2,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "event": 2,
+      "storage_key": "events/img/jazz-evening.webp",
+      "alt_text": "Саксофонист и джазовый ансамбль на камерной сцене",
+      "is_cover": true,
+      "sort_order": 0,
+      "uploaded_by": 1
+    }
+  },
+  {
+    "model": "events.eventsession",
+    "pk": 2,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "event": 2,
+      "venue": 2,
+      "starts_at": "2026-11-08T16:00:00Z",
+      "ends_at": "2026-11-08T18:00:00Z"
+    }
+  },
+  {
+    "model": "events.ticket",
+    "pk": 2,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "session": 2,
+      "name": "Входной билет",
+      "price": "2400.00",
+      "limit_count": 120,
+      "status": "on_sale"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 3,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "title": "Театральный вечер",
+      "slug": "theatre-evening",
+      "description": "Драматический спектакль о встречах, выборе и случайностях. Живой диалог со зрителем в тёплом свете театральной сцены. Демонстрационное мероприятие учебного проекта.",
+      "organizer": 1,
+      "category": 3,
+      "age_rating": 16,
+      "publish": "2026-10-20T09:00:00Z",
+      "status": "published"
+    }
+  },
+  {
+    "model": "events.eventimage",
+    "pk": 3,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "event": 3,
+      "storage_key": "events/img/theatre-evening.webp",
+      "alt_text": "Актёры на театральной сцене в направленном свете",
+      "is_cover": true,
+      "sort_order": 0,
+      "uploaded_by": 1
+    }
+  },
+  {
+    "model": "events.eventsession",
+    "pk": 3,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "event": 3,
+      "venue": 3,
+      "starts_at": "2026-11-09T16:00:00Z",
+      "ends_at": "2026-11-09T18:00:00Z"
+    }
+  },
+  {
+    "model": "events.ticket",
+    "pk": 3,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "session": 3,
+      "name": "Входной билет",
+      "price": "2800.00",
+      "limit_count": 180,
+      "status": "on_sale"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 4,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "title": "Искусство видеть",
+      "slug": "art-exhibition",
+      "description": "Выставка современной живописи и скульптуры. Светлое пространство галереи объединяет разные художественные языки и приглашает рассмотреть привычное по-новому. Демонстрационное мероприятие учебного проекта.",
+      "organizer": 1,
+      "category": 4,
+      "age_rating": 0,
+      "publish": "2026-10-20T09:00:00Z",
+      "status": "published"
+    }
+  },
+  {
+    "model": "events.eventimage",
+    "pk": 4,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "event": 4,
+      "storage_key": "events/img/art-exhibition.webp",
+      "alt_text": "Посетители в светлом зале выставки современного искусства",
+      "is_cover": true,
+      "sort_order": 0,
+      "uploaded_by": 1
+    }
+  },
+  {
+    "model": "events.eventsession",
+    "pk": 4,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "event": 4,
+      "venue": 4,
+      "starts_at": "2026-11-10T16:00:00Z",
+      "ends_at": "2026-11-10T18:00:00Z"
+    }
+  },
+  {
+    "model": "events.ticket",
+    "pk": 4,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "session": 4,
+      "name": "Входной билет",
+      "price": "900.00",
+      "limit_count": 200,
+      "status": "on_sale"
+    }
+  },
+  {
+    "model": "events.event",
+    "pk": 5,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "title": "Будущая премьера",
+      "slug": "future-premiere",
+      "description": "Рабочий черновик программы. Не отображается в публичном каталоге.",
+      "organizer": 1,
+      "category": 3,
+      "age_rating": 12,
+      "publish": "2026-10-20T09:00:00Z",
+      "status": "draft"
+    }
+  },
+  {
+    "model": "events.order",
+    "pk": 1,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "buyer": 2,
+      "total_amount": "2400.00",
+      "status": "confirmed",
+      "expires_at": null
+    }
+  },
+  {
+    "model": "events.orderitem",
+    "pk": 1,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "order": 1,
+      "ticket": 2,
+      "ticket_code": "52c02b59-b6b7-48c7-b450-490adf25750e",
+      "price": "2400.00",
+      "status": "issued",
+      "issued_at": "2026-10-20T09:00:00Z"
+    }
+  },
+  {
+    "model": "events.auditlog",
+    "pk": 1,
+    "fields": {
+      "created_at": "2026-10-20T09:00:00Z",
+      "updated_at": "2026-10-20T09:00:00Z",
+      "created_by": null,
+      "updated_by": null,
+      "actor": 1,
+      "object_type": "events.order",
+      "object_id": "1",
+      "action": "create"
+    }
+  }
+]

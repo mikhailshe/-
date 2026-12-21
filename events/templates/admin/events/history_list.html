@@ -1,0 +1,47 @@
+{% load admin_urls %}
+<table id="change-history">
+  <thead>
+    <tr>
+      <th scope="col">Дата и время (МСК)</th>
+      <th scope="col">Действие</th>
+      <th scope="col">Автор</th>
+      <th scope="col">Изменения</th>
+      <th scope="col">Причина</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for version in page_obj %}
+      <tr>
+        <th scope="row">
+          <a href="{% url opts|admin_urlname:'simple_history' object.pk version.pk %}">
+            {{ version.history_date|date:"d.m.Y H:i:s" }}
+          </a>
+        </th>
+        <td>{{ version.get_history_type_display }}</td>
+        <td>{{ version.history_user|default:"Не указан" }}</td>
+        <td>
+          {% for change in version.history_delta_changes %}
+            <div><strong>{{ change.field }}</strong> · было {{ change.old }}, стало {{ change.new }}</div>
+          {% empty %}
+            {% if version.history_type == "+" %}Начальная версия{% else %}—{% endif %}
+          {% endfor %}
+        </td>
+        <td>{{ version.history_change_reason|default:"—" }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p class="paginator">
+  {% if pagination_required %}
+    {% for number in page_range %}
+      {% if number == page_obj.paginator.ELLIPSIS %}
+        {{ number }}
+      {% elif number == page_obj.number %}
+        <span class="this-page" aria-current="page">{{ number }}</span>
+      {% else %}
+        <a href="?{{ page_var }}={{ number }}">{{ number }}</a>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+  Всего версий — {{ page_obj.paginator.count }}
+</p>
