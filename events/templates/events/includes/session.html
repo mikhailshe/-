@@ -1,0 +1,19 @@
+<article class="screening" id="session-{{ session.pk }}">
+  <div><h3>{{ session.starts_at|date:'j E Y' }}</h3>
+    <p>{{ session.starts_at|date:'H:i' }} – {% if session.starts_at|date:"Ymd" != session.ends_at|date:"Ymd" %}{{ session.ends_at|date:"j E Y" }} {% endif %}{{ session.ends_at|date:'H:i' }} мск</p></div>
+  <div><h3>{{ session.venue.name }}</h3><p>{{ session.venue.address }}<br>{{ session.venue.hall_name }}</p></div>
+  <div>
+  {% for ticket in session.tickets.all %}
+    <div class="fare">
+      <div>{{ ticket.name }}
+        {% if past %}<small>Выдано и использовано — {{ ticket.taken }} из {{ ticket.limit_count }}</small>
+        {% elif ticket.status == 'on_sale' and ticket.taken < ticket.limit_count %}
+          <small>Свободных мест — {{ ticket.remaining_count }} из {{ ticket.limit_count }}</small>
+        {% elif ticket.status == 'on_sale' %}<small>Распродано</small>
+        {% else %}<small>{{ ticket.get_status_display }}</small>{% endif %}
+      </div>
+      <span>{% if ticket.price == 0 %}Бесплатно{% else %}{{ ticket.price|floatformat:'-2g' }} ₽{% endif %}</span>
+    </div>
+  {% empty %}Тарифы уточняются.{% endfor %}
+  </div>
+</article>

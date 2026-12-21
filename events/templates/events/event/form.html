@@ -1,0 +1,33 @@
+{% extends 'events/base.html' %}
+{% block title %}{% if event %}Изменить событие{% else %}Добавить событие{% endif %} — Афиша{% endblock %}
+{% block content %}
+<div class="container listings editor">
+  <a class="more" href="{% if event %}{{ event.get_absolute_url }}{% else %}{% url 'events:event_list' %}{% endif %}"><i class="bi bi-arrow-left" aria-hidden="true"></i> {% if event %}К событию{% else %}В каталог{% endif %}</a>
+  <h1>{% if event %}Изменить событие{% else %}Добавить событие{% endif %}</h1>
+  <p class="place">{% if event %}Событие № {{ event.pk }}. Расписание и билеты сохранятся.{% else %}После публикации событие появится в каталоге.{% endif %}</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="row g-3">
+      {% include 'events/includes/field.html' with field=form.title %}
+      {% include 'events/includes/field.html' with field=form.category width="col-sm-8" %}
+      {% include 'events/includes/field.html' with field=form.age_rating width="col-sm-4" %}
+      {% include 'events/includes/field.html' with field=form.description %}
+    </div>
+    {% if session_form %}
+      <details class="record add-date" {% if session_form.has_changed %}open{% endif %}>
+        <summary><i class="bi bi-calendar-plus me-2" aria-hidden="true"></i>Первый сеанс <span class="place">· по желанию</span></summary>
+        <p class="place mt-2">Сеанс длится 90 минут. Чтобы объявить дату позже, оставьте все четыре поля пустыми.</p>
+        {{ session_form.non_field_errors }}
+        <div class="row g-3">
+          {% for field in session_form %}{% include 'events/includes/field.html' with width='col-sm-6' %}{% endfor %}
+        </div>
+      </details>
+    {% endif %}
+    <div class="actions pt-4">
+      <button class="action action-main" type="submit"><i class="bi bi-check-lg" aria-hidden="true"></i>{% if event %}Сохранить изменения{% else %}Опубликовать{% endif %}</button>
+      <a class="action" href="{% if event %}{{ event.get_absolute_url }}{% else %}{% url 'events:event_list' %}{% endif %}">Отмена</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

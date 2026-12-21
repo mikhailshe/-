@@ -363,3 +363,6 @@ piano.webp   https://images.unsplash.com/photo-1520523839897-bd0b52f945a0
 space.webp   https://images.unsplash.com/photo-1462331940025-496dfbfc7564
 strings.webp   https://images.unsplash.com/photo-1465847899084-d164df4dedc6
 vinyl.webp   https://images.unsplash.com/photo-1603048588665-791ca8aea617
+
+Bootstrap Icons 1.13.1 (MIT) — https://icons.getbootstrap.com/
+See events/static/events/vendor/bootstrap-icons-LICENSE.txt.

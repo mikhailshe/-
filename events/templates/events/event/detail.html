@@ -1,46 +1,52 @@
 {% extends 'events/base.html' %}
 {% block title %}{{ event.title }} — Афиша{% endblock %}
 {% block content %}
-<div class="container listings page-list">
-  <a href="{% url 'events:event_list' %}" class="more"><svg class="ico back" aria-hidden="true"><use href="#arrow"/></svg> Каталог</a>
-  <h1>{{ event.title }}</h1>
-  <p class="lead-text">{{ event.category }} · {{ event.age_rating }}+</p>
-  <div class="story">
-    {% with cover=event.cover_image %}
-      {% if cover %}<img src="{{ cover.url }}" width="900" height="600" alt="{{ cover.alt_text }}" fetchpriority="high">{% endif %}
-    {% endwith %}
-    <div>
-      <h2>О событии</h2>
-      {{ event.description|linebreaks }}
-      <p class="place">Организатор — {{ event.organizer }}</p>
-      {% if event.next_session %}
-        <p class="lowest">Билеты на ближайшие даты · {% include "events/includes/price.html" with price=event.price_from %}</p>
-        <a class="more" href="#sessions">К расписанию <svg class="ico down" aria-hidden="true"><use href="#arrow"/></svg></a>
-      {% endif %}
+<div class="container listings event-sheet">
+  <div class="heading-tools event-tools">
+    <a href="{% url 'events:event_list' %}" class="more"><i class="bi bi-arrow-left" aria-hidden="true"></i> Все мероприятия</a>
+    <div class="actions">
+      {% if not user.is_authenticated %}<a class="action" href="{% url 'admin:login' %}?next={{ event.get_absolute_url|urlencode }}"><i class="bi bi-person-lock" aria-hidden="true"></i>Войти для правки</a>{% endif %}
+      {% if perms.events.change_event %}<a class="action" href="{% url 'events:event_edit' event.pk %}"><i class="bi bi-pencil" aria-hidden="true"></i>Изменить</a>{% endif %}
+      {% if perms.events.delete_event %}<a class="action danger" href="{% url 'events:event_delete' event.pk %}"><i class="bi bi-trash3" aria-hidden="true"></i>Удалить</a>{% endif %}
+    </div>
+  </div>
+  <div class="row align-items-center gy-4 gx-lg-5">
+    <div class="col-lg-6">
+      {% if images %}
+        <img class="main-art" src="{{ images.0.url }}" width="900" height="600" alt="{{ images.0.alt_text }}" fetchpriority="high">
+        {% if images|length > 1 %}<div class="filmstrip">
+        {% for image in images|slice:"1:" %}<a href="{{ image.url }}"><img loading="lazy" src="{{ image.url }}" alt="{{ image.alt_text }}"></a>{% endfor %}
+        </div>{% endif %}
+      {% else %}<div class="image-placeholder detail-placeholder">{{ event.category }}</div>{% endif %}
+    </div>
+    <div class="col-lg-6">
+      <div class="tagline"><a href="{% url 'events:event_list' %}?category={{ event.category_id }}">{{ event.category }}</a><span>{{ event.get_age_rating_display }}</span></div>
+      <h1>{{ event.title }}</h1>
+      <div class="synopsis">{{ event.description|linebreaks }}</div>
+      <p class="place"><i class="bi bi-person-circle me-1" aria-hidden="true"></i> Организатор — {{ event.organizer }}</p>
+      {% if upcoming %}<div class="actions">
+        <a class="action action-main" href="#sessions"><i class="bi bi-calendar3" aria-hidden="true"></i>Выбрать сеанс</a>
+        <strong>{% include "events/includes/price.html" with price=price %}</strong></div>{% endif %}
     </div>
   </div>
   <section id="sessions" class="timetable" aria-labelledby="times-title">
     <h2 id="times-title">Сеансы и билеты</h2>
-    {% for session in event.sessions.all %}
-    <article class="screening" id="session-{{ session.pk }}">
-      <div><h3>{{ session.starts_at|date:'j E Y' }}</h3>
-        <p>{{ session.starts_at|date:'H:i' }} – {{ session.ends_at|date:'H:i' }} мск</p></div>
-      <div><h3>{{ session.venue.name }}</h3><p>{{ session.venue.address }}<br>{{ session.venue.hall_name }}</p></div>
-      <div>
-      {% for ticket in session.tickets.all %}
-        <div class="fare">
-          <div>{{ ticket.name }}
-            {% if ticket.status == 'on_sale' and ticket.taken < ticket.limit_count %}
-              <small>Свободных мест — {{ ticket.remaining_count }} из {{ ticket.limit_count }}</small>
-            {% elif ticket.status == 'on_sale' %}<small>Распродано</small>
-            {% else %}<small>{{ ticket.get_status_display }}</small>{% endif %}
-          </div>
-          <span>{% if ticket.price == 0 %}Бесплатно{% else %}{{ ticket.price|floatformat:'-2g' }} ₽{% endif %}</span>
-        </div>
-      {% empty %}Тарифы уточняются.{% endfor %}
-      </div>
-    </article>
+    {% for session in upcoming %}{% include 'events/includes/session.html' %}
     {% empty %}<p>Новые даты ещё не объявлены.</p>{% endfor %}
   </section>
+  {% if archive %}<details class="record"><summary>Начавшиеся и прошедшие сеансы ({{ archive|length }})</summary>
+    {% for session in archive %}{% include 'events/includes/session.html' with past=True %}{% endfor %}
+  </details>{% endif %}
+  <details class="record"><summary>Сведения о событии № {{ event.pk }}</summary>
+    <dl class="facts">
+      <div><dt>Короткое имя</dt><dd>{{ event.slug }}</dd></div>
+      <div><dt>Статус</dt><dd>{{ event.get_status_display }}</dd></div>
+      <div><dt>Дата публикации</dt><dd>{{ event.publish|date:"d.m.Y H:i" }}</dd></div>
+      <div><dt>Категория № {{ event.category_id }}</dt><dd>{{ event.category }}</dd></div>
+      <div><dt>Организатор № {{ event.organizer_id }}</dt><dd>{{ event.organizer }}</dd></div>
+      <div><dt>Создано</dt><dd>{{ event.created_at|date:"d.m.Y H:i" }}{% if event.created_by_id %} · автор № {{ event.created_by_id }}{% endif %}</dd></div>
+      <div><dt>Изменено</dt><dd>{{ event.updated_at|date:"d.m.Y H:i" }}{% if event.updated_by_id %} · автор № {{ event.updated_by_id }}{% endif %}</dd></div>
+    </dl>
+  </details>
 </div>
 {% endblock %}

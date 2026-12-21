@@ -3,7 +3,12 @@
 {% block content %}
 <div class="container listings page-list" id="catalog">
   <a class="more" href="{% url 'home' %}"><svg class="ico back" aria-hidden="true"><use href="#arrow"/></svg> На главную</a>
+  <div class="heading-tools">
   <h1>{% if query %}Поиск «{{ query }}»{% else %}Все мероприятия{% endif %}</h1>
+    {% if not user.is_authenticated or perms.events.add_event %}
+    <a class="action action-main" href="{% url 'events:event_create' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i>Добавить событие</a>
+    {% endif %}
+  </div>
   <p class="lead-text">Найдено событий — {{ events|length }}{% if query or selected_category %} · <a href="{% url 'events:event_list' %}">Сбросить фильтры</a>{% endif %}</p>
   <nav class="kinds" aria-label="Категории мероприятий">
     <a href="{% url 'events:event_list' %}{% if query %}?q={{ query|urlencode }}{% endif %}" {% if not selected_category %}aria-current="page"{% endif %}>Все</a>

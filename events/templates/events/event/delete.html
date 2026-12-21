@@ -1,0 +1,27 @@
+{% extends 'events/base.html' %}
+{% block title %}Удаление события — Афиша{% endblock %}
+{% block content %}
+<div class="container listings editor deletion">
+  <a href="{{ event.get_absolute_url }}" class="more"><i class="bi bi-arrow-left" aria-hidden="true"></i>К событию</a>
+  {% if has_orders %}
+    <h1>Событие связано с заказами</h1>
+    <p>У события «{{ event.title }}» есть позиции заказов. Удаление заблокировано, в том числе после возврата билетов.</p>
+    <p>Если показ отменён, измените статус мероприятия в разделе администрирования.</p>
+    <a class="action action-main" href="{{ event.get_absolute_url }}">Вернуться к событию</a>
+  {% else %}
+    <h1>Удалить «{{ event.title }}»?</h1>
+    <p>Из каталога исчезнет событие № {{ event.pk }}. Связанные с ним записи тоже будут удалены.</p>
+    <dl class="facts">
+      <div><dt>Сеансы</dt><dd>{{ session_count }}</dd></div>
+      <div><dt>Тарифы</dt><dd>{{ ticket_count }}</dd></div>
+      <div><dt>Изображения</dt><dd>{{ image_count }}</dd></div>
+    </dl>
+    <p>Другие события, площадки и категории сохранятся. Отменить удаление через сайт нельзя.</p>
+    {% if missing_confirmation %}<p role="alert" class="text-danger">Подтвердите удаление этого события.</p>{% endif %}
+    <form method="post" class="actions">{% csrf_token %}
+      <button class="action action-delete" type="submit" name="confirm" value="{{ event.pk }}"><i class="bi bi-trash3" aria-hidden="true"></i>Да, удалить</button>
+      <a class="action" href="{{ event.get_absolute_url }}">Отмена</a>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}
