@@ -6,3 +6,5 @@ tzdata; sys_platform == "win32"
 django-simple-history==3.13.0
 django-import-export[xlsx]==4.4.7
 openpyxl==3.1.5
+
+Faker==40.83.0

@@ -22,7 +22,10 @@ def main():
         subprocess.run([str(python), "-m", "pip", "install", "--disable-pip-version-check",
                         "-r", str(dependencies)], check=True, cwd=root)
         installed.write_bytes(dependencies.read_bytes())
-    return subprocess.call([str(python), "-u", "demo.py"], cwd=root)
+    args = sys.argv[1:]
+    if args not in ([], ["--admin"]):
+        raise SystemExit("Запуск: python start.py [--admin]")
+    return subprocess.call([str(python), "-u", "demo.py", *args], cwd=root)
 
 
 if __name__ == "__main__":

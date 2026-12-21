@@ -13,6 +13,7 @@ from django.views.decorators.http import require_http_methods
 from django.utils import timezone
 
 from accounts.audit import save_authors, write_audit
+from .analytics import demand_report
 from .forms import EventForm, FirstSessionForm
 from .models import AuditLog, Event, EventCategory, EventImage, EventSession, OrderItem, Ticket
 from .queries import BUDGET, collections, public_events, search_events, tickets_with_sales
@@ -191,3 +192,8 @@ def event_delete(request, id):
         "ticket_count": tickets.count(), "image_count": event.images.count(),
         "missing_confirmation": request.method == "POST" and not has_orders,
     })
+
+
+def statistics(request):
+    report = demand_report(request.GET.get("period", "all"))
+    return render(request, "events/statistics.html", report)

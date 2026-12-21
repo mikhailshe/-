@@ -41,6 +41,7 @@
         <a href="{% url 'events:schedule' %}" {% if current == 'schedule' %}aria-current="page"{% endif %}>Расписание</a>
         <a href="{% url 'events:popular' %}" {% if current == 'popular' %}aria-current="page"{% endif %}>Рейтинг</a>
         <a href="{% url 'events:budget' %}" {% if current == 'budget' %}aria-current="page"{% endif %}>До 1 000 ₽</a>
+        <a href="{% url 'events:statistics' %}" {% if current == 'statistics' %}aria-current="page"{% endif %}><i class="bi bi-bar-chart-line me-1" aria-hidden="true"></i>Статистика</a>
       </nav>
       {% endwith %}
       <form class="finder" action="{% url 'events:event_list' %}" method="get" role="search">

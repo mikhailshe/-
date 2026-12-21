@@ -7,6 +7,7 @@ urlpatterns = [
     path("schedule/", views.collection, {"kind": "schedule"}, name="schedule"),
     path("popular/", views.collection, {"kind": "popular"}, name="popular"),
     path("budget/", views.collection, {"kind": "budget"}, name="budget"),
+    path("stats/", views.statistics, name="statistics"),
     path("new/", views.event_create, name="event_create"),
     path("<int:id>/edit/", views.event_edit, name="event_edit"),
     path("<int:id>/delete/", views.event_delete, name="event_delete"),
