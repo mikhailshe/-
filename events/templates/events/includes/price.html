@@ -1,0 +1,1 @@
+{% if price is None %}Нет билетов{% elif price == 0 %}Бесплатно{% else %}от {{ price|floatformat:"-2g" }} ₽{% endif %}

@@ -1,0 +1,20 @@
+{% extends 'events/base.html' %}
+{% block content %}
+<div class="container listings">
+  {% for widget in widgets %}
+    <section class="selection {{ widget.key }}" aria-labelledby="{{ widget.key }}-title">
+      <div class="title-row">
+        {% if forloop.first %}
+          <h1 id="{{ widget.key }}-title">{{ widget.title }}</h1>
+        {% else %}
+          <h2 id="{{ widget.key }}-title">{{ widget.title }}</h2>
+        {% endif %}
+        {% with route="events:"|add:widget.key %}
+          <a class="more" href="{% url route %}">{{ widget.link }} <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+        {% endwith %}
+      </div>
+      {% include "events/includes/selection.html" with sessions=widget.sessions kind=widget.key %}
+    </section>
+  {% endfor %}
+</div>
+{% endblock %}

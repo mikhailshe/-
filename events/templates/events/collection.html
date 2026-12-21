@@ -1,0 +1,14 @@
+{% extends 'events/base.html' %}
+{% block title %}{{ title }} — Афиша Москвы{% endblock %}
+{% block content %}
+<div class="container listings page-list">
+  <a class="more" href="{% url 'home' %}"><svg class="ico back" aria-hidden="true"><use href="#arrow"/></svg> На главную</a>
+  <h1>{{ title }}</h1>
+  <p class="lead-text">
+    {% if kind == 'schedule' %}Сеансы со свободными местами. Время московское.
+    {% elif kind == 'popular' %}Чем больше билетов выдано на сеанс, тем выше он в списке. Возвраты и аннулированные билеты не учитываются.
+    {% else %}От бесплатных событий до {{ budget }} ₽ включительно. Указана минимальная цена доступного билета на каждый сеанс.{% endif %}
+  </p>
+  {% include "events/includes/selection.html" %}
+</div>
+{% endblock %}

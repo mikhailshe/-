@@ -227,7 +227,8 @@ class Ticket(ValidatedModel):
 
     @property
     def remaining_count(self):
-        return max(0, self.limit_count - self.sold_count)
+        taken = self.taken if hasattr(self, "taken") else self.sold_count
+        return max(0, self.limit_count - taken)
 
     def clean(self):
         if self.pk and self.limit_count is not None and self.limit_count < self.sold_count:

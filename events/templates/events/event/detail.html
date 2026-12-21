@@ -1,7 +1,46 @@
 {% extends 'events/base.html' %}
 {% block title %}{{ event.title }} — Афиша{% endblock %}
 {% block content %}
-<div class="page-title light-background"><div class="container"><nav aria-label="Хлебные крошки"><ol class="breadcrumbs"><li><a href="{% url 'events:event_list' %}#catalog">Афиша</a></li><li aria-current="page">{{ event.category }}</li></ol></nav><h1>{{ event.title }}</h1></div></div>
-<section class="event-detail section"><div class="container"><div class="row gy-4"><div class="col-lg-8">{% with cover=event.cover_image %}{% if cover %}<img class="detail-cover" src="{{ cover.url }}" alt="{{ cover.alt_text }}" width="1440" height="960" fetchpriority="high">{% else %}<div class="image-placeholder detail-placeholder">{{ event.category }}</div>{% endif %}{% endwith %}<div class="description"><p class="eyebrow">О событии</p><h2>В программе</h2>{{ event.description|linebreaks }}</div></div><div class="col-lg-4"><aside class="detail-summary"><p class="event-category">{{ event.category }}</p><h2>Встреча с впечатлениями</h2><dl><div><dt>Возрастное ограничение</dt><dd>{{ event.age_rating }}+</dd></div><div><dt>Организатор</dt><dd>{{ event.organizer }}</dd></div>{% with session=event.next_session %}{% if session %}<div><dt>Ближайший сеанс</dt><dd>{{ session.starts_at|date:'j E Y' }}<br>{{ session.starts_at|date:'H:i' }} · {{ session.venue.name }}</dd></div>{% endif %}{% endwith %}{% with price=event.price_from %}{% if price is not None %}<div><dt>Категории билетов</dt><dd>от {{ price|floatformat:'-2' }} ₽</dd></div>{% endif %}{% endwith %}</dl><a class="primary-link" href="#sessions">Посмотреть расписание <span aria-hidden="true">↓</span></a><p class="summary-note">Учебная афиша. Покупка и оплата на сайте не доступны.</p></aside></div></div>
-<div id="sessions" class="sessions"><div class="section-title text-start"><h2>Расписание и категории билетов</h2></div>{% for session in event.sessions.all %}<article class="session-row"><div class="session-date"><strong>{{ session.starts_at|date:'j E' }}</strong><span>{{ session.starts_at|date:'Y' }} · {{ session.starts_at|date:'H:i' }}</span><small>До {{ session.ends_at|date:'H:i' }}</small></div><div class="session-place"><h3>{{ session.venue.name }}</h3><p>{{ session.venue.address }}{% if session.venue.hall_name %}<br>{{ session.venue.hall_name }}{% endif %}</p></div><div class="session-tickets">{% for ticket in session.tickets.all %}<div class="ticket-line"><div><strong>{{ ticket.name }}</strong><span>{{ ticket.get_status_display }}</span></div><b>{{ ticket.price|floatformat:'-2' }} ₽</b></div>{% empty %}<p class="muted">Категории билетов пока не заполнены.</p>{% endfor %}</div></article>{% empty %}<div class="empty-state text-start"><p>Расписание и категории билетов для этого события пока не заполнены.</p></div>{% endfor %}</div><a href="{% url 'events:event_list' %}#catalog" class="text-link back-link">← Вернуться к мероприятиям</a></div></section>
+<div class="container listings page-list">
+  <a href="{% url 'events:event_list' %}" class="more"><svg class="ico back" aria-hidden="true"><use href="#arrow"/></svg> Каталог</a>
+  <h1>{{ event.title }}</h1>
+  <p class="lead-text">{{ event.category }} · {{ event.age_rating }}+</p>
+  <div class="story">
+    {% with cover=event.cover_image %}
+      {% if cover %}<img src="{{ cover.url }}" width="900" height="600" alt="{{ cover.alt_text }}" fetchpriority="high">{% endif %}
+    {% endwith %}
+    <div>
+      <h2>О событии</h2>
+      {{ event.description|linebreaks }}
+      <p class="place">Организатор — {{ event.organizer }}</p>
+      {% if event.next_session %}
+        <p class="lowest">Билеты на ближайшие даты · {% include "events/includes/price.html" with price=event.price_from %}</p>
+        <a class="more" href="#sessions">К расписанию <svg class="ico down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      {% endif %}
+    </div>
+  </div>
+  <section id="sessions" class="timetable" aria-labelledby="times-title">
+    <h2 id="times-title">Сеансы и билеты</h2>
+    {% for session in event.sessions.all %}
+    <article class="screening" id="session-{{ session.pk }}">
+      <div><h3>{{ session.starts_at|date:'j E Y' }}</h3>
+        <p>{{ session.starts_at|date:'H:i' }} – {{ session.ends_at|date:'H:i' }} мск</p></div>
+      <div><h3>{{ session.venue.name }}</h3><p>{{ session.venue.address }}<br>{{ session.venue.hall_name }}</p></div>
+      <div>
+      {% for ticket in session.tickets.all %}
+        <div class="fare">
+          <div>{{ ticket.name }}
+            {% if ticket.status == 'on_sale' and ticket.taken < ticket.limit_count %}
+              <small>Свободных мест — {{ ticket.remaining_count }} из {{ ticket.limit_count }}</small>
+            {% elif ticket.status == 'on_sale' %}<small>Распродано</small>
+            {% else %}<small>{{ ticket.get_status_display }}</small>{% endif %}
+          </div>
+          <span>{% if ticket.price == 0 %}Бесплатно{% else %}{{ ticket.price|floatformat:'-2g' }} ₽{% endif %}</span>
+        </div>
+      {% empty %}Тарифы уточняются.{% endfor %}
+      </div>
+    </article>
+    {% empty %}<p>Новые даты ещё не объявлены.</p>{% endfor %}
+  </section>
+</div>
 {% endblock %}

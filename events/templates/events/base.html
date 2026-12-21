@@ -4,34 +4,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Афиша концертов, спектаклей и выставок. Программа мероприятий, расписание и категории билетов.">
+  <meta name="description" content="Афиша Москвы. Найдите концерт, спектакль или выставку, сравните даты и стоимость билетов.">
   <link rel="icon" href="{% static 'events/img/favicon.svg' %}" type="image/svg+xml">
-  <title>{% block title %}Афиша — мероприятия и билеты{% endblock %}</title>
+  <title>{% block title %}Афиша Москвы — мероприятия и билеты{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'events/vendor/fonts/fonts.css' %}">
   <link rel="stylesheet" href="{% static 'events/vendor/bootstrap.min.css' %}">
   <link rel="stylesheet" href="{% static 'events/css/corebiz.css' %}">
   <link rel="stylesheet" href="{% static 'events/css/events.css' %}">
+  <link rel="stylesheet" href="{% static 'events/css/afisha.css' %}">
   <script src="{% static 'events/vendor/bootstrap.bundle.min.js' %}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Перейти к содержимому</a>
-  <header class="header sticky-top">
-    <div class="topbar"><div class="container d-flex justify-content-between"><span>Концерты · Театр · Выставки</span><span class="d-none d-sm-inline">Найдите своё событие</span></div></div>
-    <div class="branding"><nav class="navbar navbar-expand-lg container" aria-label="Основная навигация">
-      <a class="logo d-flex align-items-center" href="{% url 'events:event_list' %}"><span class="sitename">Афиша<span class="brand-dot">.</span></span></a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Открыть меню"><span class="navbar-toggler-icon"></span></button>
-      <div class="collapse navbar-collapse" id="main-nav"><ul class="navbar-nav ms-auto align-items-lg-center">
-        <li class="nav-item"><a class="nav-link" href="{% url 'events:event_list' %}#catalog">Афиша</a></li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'events:event_list' %}#how-to">Как выбрать</a></li>
-        <li class="nav-item"><a class="nav-link admin-link" href="{% url 'admin:index' %}">Администрирование <span aria-hidden="true">↗</span></a></li>
-      </ul></div>
-    </nav></div>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+    <symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="ticket" viewBox="0 0 24 24"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zM15 5v3m0 3v2m0 3v3"/></symbol>
+  </svg>
+  <header class="header">
+    <div class="container masthead">
+      <a class="logo" href="{% url 'home' %}" aria-label="Афиша, главная"><span class="sitename">Афиша<span class="brand-dot">.</span></span></a>
+      <span class="city"><svg class="ico" aria-hidden="true"><use href="#pin"/></svg>Москва</span>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Меню">
+        <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+      </button>
+      {% with current=request.resolver_match.url_name %}
+      <nav class="collapse" id="main-nav" aria-label="Основная навигация">
+        <a href="{% url 'events:event_list' %}" {% if current == 'event_list' %}aria-current="page"{% endif %}>Каталог</a>
+        <a href="{% url 'events:schedule' %}" {% if current == 'schedule' %}aria-current="page"{% endif %}>Расписание</a>
+        <a href="{% url 'events:popular' %}" {% if current == 'popular' %}aria-current="page"{% endif %}>Рейтинг</a>
+        <a href="{% url 'events:budget' %}" {% if current == 'budget' %}aria-current="page"{% endif %}>До 1 000 ₽</a>
+      </nav>
+      {% endwith %}
+      <form class="finder" action="{% url 'events:event_list' %}" method="get" role="search">
+        <label for="q" class="visually-hidden">Событие, категория или площадка</label>
+        <svg class="ico" aria-hidden="true"><use href="#lens"/></svg>
+        <input type="search" name="q" id="q" maxlength="100" placeholder="Событие или площадка" value="{{ query }}">
+        {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
+        <button type="submit">Найти</button>
+      </form>
+    </div>
   </header>
   <main id="content">{% block content %}{% endblock %}</main>
-  <footer class="footer light-background"><div class="container footer-top"><div class="row gy-4 align-items-start">
-    <div class="col-lg-5"><a href="{% url 'events:event_list' %}" class="footer-brand">Афиша<span class="brand-dot">.</span></a><p class="footer-tagline">События, которые собирают вместе.</p></div>
-    <div class="col-lg-3 col-sm-4"><h2 class="footer-heading">Навигация</h2><a class="footer-nav" href="{% url 'events:event_list' %}#catalog">Мероприятия</a><a class="footer-nav" href="{% url 'events:event_list' %}#how-to">Как выбрать событие</a></div>
-    <div class="col-lg-4 col-sm-8"><p class="footer-notice">Учебный проект. Мероприятия вымышлены, изображения сгенерированы. Покупка и оплата билетов не работают.</p></div>
-  </div></div><div class="container copyright"><p>Афиша · Учебный проект Django</p><div class="credits">Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a></div></div></footer>
+  <footer class="footer light-background">
+    <div class="container endnote">
+      <a href="{% url 'home' %}" class="footer-brand">Афиша<span class="brand-dot">.</span></a>
+      <p>Учебная афиша Москвы. События вымышлены.<br>Бронирование и оплата недоступны.</p>
+      <div><a href="{% url 'admin:index' %}">Администрирование</a>
+        <small>Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a></small>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

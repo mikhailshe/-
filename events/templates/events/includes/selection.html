@@ -1,0 +1,37 @@
+{% if sessions %}
+<ol class="show-list">
+  {% for session in sessions %}
+    {% with event=session.event %}
+    <li>
+      <a class="show" href="{{ event.get_absolute_url }}#session-{{ session.pk }}">
+        <div class="art">
+          {% with cover=event.cover_image %}
+            {% if cover %}
+              <img src="{{ cover.url }}" width="900" height="600" alt="{{ cover.alt_text }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+            {% else %}<span class="no-photo">{{ event.category }}</span>{% endif %}
+          {% endwith %}
+          <span class="rank">{{ forloop.counter|stringformat:"02d" }}</span>
+          <span class="age">{{ event.age_rating }}+</span>
+        </div>
+        <div class="show-info">
+          <time datetime="{{ session.starts_at|date:'c' }}">{{ session.starts_at|date:"j E" }} · {{ session.starts_at|date:"H:i" }}</time>
+          <h3>{{ event.title }}</h3>
+          <span class="place">{{ session.venue.name }}</span>
+          <div class="show-bottom">
+            <span class="price">{% include "events/includes/price.html" with price=session.best_price %}</span>
+            {% if kind == "popular" %}
+              <span class="issued" title="Билетов выдано"><svg class="ico" aria-hidden="true"><use href="#ticket"/></svg>Выдано {{ session.issued }}</span>
+            {% endif %}
+          </div>
+        </div>
+      </a>
+    </li>
+    {% endwith %}
+  {% endfor %}
+</ol>
+{% else %}
+<div class="blank">
+  <p>{% if kind == 'popular' %}Пока нет сеансов с выданными билетами.{% elif kind == 'budget' %}Пока нет доступных билетов до 1 000 ₽.{% else %}Сейчас нет предстоящих сеансов со свободными местами.{% endif %}</p>
+  <a href="{% url 'events:event_list' %}">Посмотреть каталог</a>
+</div>
+{% endif %}
