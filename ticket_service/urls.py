@@ -2,10 +2,10 @@ from django.contrib import admin
 from django.conf import settings
 from django.conf.urls.static import static
 from django.urls import include, path
-from django.views.generic.base import RedirectView
+from events.views import home
 
 urlpatterns = [
-    path("", RedirectView.as_view(pattern_name="events:event_list", permanent=False)),
+    path("", home, name="home"),
     path("events/", include("events.urls", namespace="events")),
     path("admin/", admin.site.urls),
 ]

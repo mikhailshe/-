@@ -29,8 +29,8 @@ class EventTests(TestCase):
     def event_payload(self, **changes):
         return {"title": "Обновлённый концерт", "slug": self.event.slug, "description": "Новое описание", "organizer": self.organizer.pk, "category": self.category.pk, "age_rating": 12, "publish_0": "2026-10-20", "publish_1": "12:00:00", "status": "published", "images-TOTAL_FORMS": 0, "images-INITIAL_FORMS": 0, "sessions-TOTAL_FORMS": 0, "sessions-INITIAL_FORMS": 0, "_save": "Сохранить", **changes}
 
-    def test_catalog_only_published_and_root_redirect(self):
-        self.assertRedirects(self.client.get("/"), reverse("events:event_list"))
+    def test_catalog_only_published_and_home(self):
+        self.assertTemplateUsed(self.client.get("/"), "events/home.html")
         response = self.client.get(reverse("events:event_list"))
         self.assertContains(response, self.event.title)
         self.assertNotContains(response, self.draft.title)

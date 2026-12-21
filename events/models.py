@@ -103,12 +103,22 @@ class Event(ValidatedModel):
 
     @property
     def next_session(self):
-        return next((session for session in self.sessions.all() if session.starts_at >= timezone.now()), None)
+        return next((session for session in self.sessions.all() if session.starts_at > timezone.now()), None)
 
     @property
     def price_from(self):
-        prices = [ticket.price for session in self.sessions.all() for ticket in session.tickets.all() if ticket.status == Ticket.Status.ON_SALE]
-        return min(prices) if prices else None
+        now = timezone.now()
+        prices = []
+        for session in self.sessions.all():
+            if session.starts_at <= now:
+                continue
+            if hasattr(session, "best_price"):
+                if session.best_price is not None:
+                    prices.append(session.best_price)
+            else:
+                prices.extend(t.price for t in session.tickets.all()
+                              if t.status == Ticket.Status.ON_SALE and t.remaining_count > 0)
+        return min(prices, default=None)
 
     def save(self, *args, **kwargs):
         from django.db import transaction
